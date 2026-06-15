@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sementes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-flower3"></i> Sementes Cadastradas</h3>
+    <a href="{{ url_for('nova_semente') }}" class="btn" style="background-color: #0F6E56; color: white;">
+        <i class="bi bi-plus-circle"></i> Nova Semente
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if sementes %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #d5f0e8;">
+                <tr>
+                    <th>Cultura</th>
+                    <th>Variedade</th>
+                    <th>Lote</th>
+                    <th>Validade</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for semente in sementes %}
+                <tr>
+                    <td>{{ semente.cultura }}</td>
+                    <td>{{ semente.variedade }}</td>
+                    <td>{{ semente.lote }}</td>
+                    <td>{{ semente.validade.strftime('%d/%m/%Y') }}</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('editar_semente', semente_id=semente.id) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form action="{{ url_for('excluir_semente', semente_id=semente.id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('Tem certeza que deseja excluir esta semente?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Nenhuma semente cadastrada ainda.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Movimentação de Estoque{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-arrow-left-right"></i> Registrar Movimentação de Estoque</h3>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Centro de Armazenagem</label>
+                <select name="centro_id" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    {% for centro in centros %}
+                    <option value="{{ centro.id }}">{{ centro.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Semente</label>
+                <select name="semente_id" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    {% for semente in sementes %}
+                    <option value="{{ semente.id }}">{{ semente.cultura }} - {{ semente.variedade }} (Lote {{ semente.lote }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo de Movimentação</label>
+                <select name="tipo" class="form-select" required>
+                    <option value="entrada">Entrada (adicionar ao estoque)</option>
+                    <option value="saida">Saída (retirar do estoque)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantidade</label>
+                <input type="number" name="quantidade" class="form-control" required min="0.01" step="0.01">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Observação (opcional)</label>
+                <textarea name="observacao" class="form-control" rows="2" placeholder="Ex: Recebimento de carga, ajuste de inventário..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn" style="background-color: #0F6E56; color: white;">
+                    <i class="bi bi-check-circle"></i> Registrar
+                </button>
+                <a href="{{ url_for('listar_estoque') }}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

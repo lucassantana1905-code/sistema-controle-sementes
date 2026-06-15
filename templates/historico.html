@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Histórico{% endblock %}
+
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-clock-history"></i> Histórico de Movimentações</h3>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" class="row g-2 align-items-end">
+            <div class="col-auto">
+                <label class="form-label mb-0">Filtrar por centro</label>
+                <select name="centro_id" class="form-select" onchange="this.form.submit()">
+                    <option value="">Todos os centros</option>
+                    {% for centro in centros %}
+                    <option value="{{ centro.id }}" {% if centro_id == centro.id %}selected{% endif %}>{{ centro.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if movimentacoes %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #d5f0e8;">
+                <tr>
+                    <th>Data</th>
+                    <th>Centro</th>
+                    <th>Semente</th>
+                    <th>Tipo</th>
+                    <th class="text-end">Quantidade</th>
+                    <th>Observação</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for mov in movimentacoes %}
+                <tr>
+                    <td>{{ mov.data.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>{{ mov.estoque.centro.nome }}</td>
+                    <td>{{ mov.estoque.semente.cultura }} - {{ mov.estoque.semente.variedade }}</td>
+                    <td>
+                        {% if mov.tipo == 'entrada' %}
+                            <span class="badge bg-success"><i class="bi bi-arrow-down-circle"></i> Entrada</span>
+                        {% else %}
+                            <span class="badge bg-danger"><i class="bi bi-arrow-up-circle"></i> Saída</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">{{ "%.0f"|format(mov.quantidade) }}</td>
+                    <td>{{ mov.observacao or '-' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Nenhuma movimentação registrada ainda.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

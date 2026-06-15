@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Novo Pedido{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-cart-plus"></i> Novo Pedido de Sementes</h3>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        {% if not produtores %}
+            <div class="alert alert-warning">
+                É necessário cadastrar ao menos um produtor antes de criar um pedido.
+                <a href="{{ url_for('novo_produtor') }}">Cadastrar produtor</a>
+            </div>
+        {% else %}
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Produtor</label>
+                <select name="produtor_id" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    {% for produtor in produtores %}
+                    <option value="{{ produtor.id }}">{{ produtor.nome }} ({{ produtor.municipio }}/{{ produtor.estado }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Centro de Atendimento</label>
+                <select name="centro_id" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    {% for centro in centros %}
+                    <option value="{{ centro.id }}">{{ centro.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Semente</label>
+                <select name="semente_id" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    {% for semente in sementes %}
+                    <option value="{{ semente.id }}">{{ semente.cultura }} - {{ semente.variedade }} (Lote {{ semente.lote }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantidade Solicitada</label>
+                <input type="number" name="quantidade" class="form-control" required min="0.01" step="0.01">
+            </div>
+
+            <div class="alert alert-info small">
+                <i class="bi bi-info-circle"></i> O pedido será criado com status <strong>Pendente</strong>.
+                A baixa no estoque só ocorre após a confirmação do pedido na tela de Pedidos.
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn" style="background-color: #0F6E56; color: white;">
+                    <i class="bi bi-check-circle"></i> Criar Pedido
+                </button>
+                <a href="{{ url_for('listar_pedidos') }}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

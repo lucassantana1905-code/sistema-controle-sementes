@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Produtores{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-people"></i> Produtores Rurais</h3>
+    <a href="{{ url_for('novo_produtor') }}" class="btn" style="background-color: #0F6E56; color: white;">
+        <i class="bi bi-plus-circle"></i> Novo Produtor
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if produtores %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #d5f0e8;">
+                <tr>
+                    <th>Nome</th>
+                    <th>Município</th>
+                    <th>Estado</th>
+                    <th>Contato</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for produtor in produtores %}
+                <tr>
+                    <td>{{ produtor.nome }}</td>
+                    <td>{{ produtor.municipio or '-' }}</td>
+                    <td>{{ produtor.estado or '-' }}</td>
+                    <td>{{ produtor.contato or '-' }}</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('editar_produtor', produtor_id=produtor.id) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form action="{{ url_for('excluir_produtor', produtor_id=produtor.id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('Tem certeza que deseja excluir este produtor?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Nenhum produtor cadastrado ainda.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

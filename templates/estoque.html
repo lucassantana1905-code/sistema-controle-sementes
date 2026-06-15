@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Estoque{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-box-seam"></i> Estoque por Centro</h3>
+    <a href="{{ url_for('nova_movimentacao') }}" class="btn" style="background-color: #0F6E56; color: white;">
+        <i class="bi bi-arrow-left-right"></i> Registrar Movimentação
+    </a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" class="row g-2 align-items-end">
+            <div class="col-auto">
+                <label class="form-label mb-0">Filtrar por centro</label>
+                <select name="centro_id" class="form-select" onchange="this.form.submit()">
+                    <option value="">Todos os centros</option>
+                    {% for centro in centros %}
+                    <option value="{{ centro.id }}" {% if centro_id == centro.id %}selected{% endif %}>{{ centro.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if estoques %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #d5f0e8;">
+                <tr>
+                    <th>Centro</th>
+                    <th>Cultura</th>
+                    <th>Variedade</th>
+                    <th>Lote</th>
+                    <th class="text-end">Quantidade Disponível</th>
+                    <th>Última Atualização</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for e in estoques %}
+                <tr>
+                    <td>{{ e.centro.nome }}</td>
+                    <td>{{ e.semente.cultura }}</td>
+                    <td>{{ e.semente.variedade }}</td>
+                    <td>{{ e.semente.lote }}</td>
+                    <td class="text-end">
+                        {% if e.quantidade <= 0 %}
+                            <span class="badge bg-danger">0</span>
+                        {% elif e.quantidade < 50 %}
+                            <span class="badge bg-warning text-dark">{{ "%.0f"|format(e.quantidade) }}</span>
+                        {% else %}
+                            <span class="badge bg-success">{{ "%.0f"|format(e.quantidade) }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ e.data_atualizacao.strftime('%d/%m/%Y %H:%M') if e.data_atualizacao else '-' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Nenhum registro de estoque encontrado.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

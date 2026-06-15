@@ -1,0 +1,39 @@
+body {
+    background-color: #f7f9f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    color: #04342C;
+}
+
+.table thead th {
+    color: #04342C;
+    font-weight: 600;
+    border-bottom: 2px solid #0F6E56;
+}
+
+.btn:focus, .form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(15, 110, 86, 0.25);
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #ffffff;
+}

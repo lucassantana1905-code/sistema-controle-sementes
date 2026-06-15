@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Usuários{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-person-gear"></i> Gerenciar Usuários</h3>
+    <a href="{{ url_for('novo_usuario') }}" class="btn" style="background-color: #0F6E56; color: white;">
+        <i class="bi bi-plus-circle"></i> Novo Usuário
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if usuarios %}
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #d5f0e8;">
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Perfil</th>
+                    <th>Status</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nome }}</td>
+                    <td>{{ usuario.email }}</td>
+                    <td>
+                        {% if usuario.is_admin %}
+                            <span class="badge bg-dark">Administrador</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Operador</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if usuario.ativo %}
+                            <span class="badge bg-success">Ativo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inativo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('editar_usuario', usuario_id=usuario.id) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% if usuario.id != current_user.id %}
+                        <form action="{{ url_for('alternar_status_usuario', usuario_id=usuario.id) }}" method="POST" class="d-inline">
+                            {% if usuario.ativo %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-person-dash"></i>
+                            </button>
+                            {% else %}
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-person-check"></i>
+                            </button>
+                            {% endif %}
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Nenhum usuário cadastrado.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
